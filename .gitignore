@@ -1,0 +1,26 @@
+# Build artifacts
+dist/
+build/
+*.spec
+__pycache__/
+*.pyc
+
+# Database (contains seed data, but users should generate their own)
+# Actually let's keep it - it has the seed data
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Virtual env
+venv/
+.venv/
+
+# Credentials
+.env
+*.pem
+*.key

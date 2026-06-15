@@ -1,0 +1,41 @@
+{
+  "社会筛子论": {
+    "trigger_keywords": ["就业", "找工作", "工资", "薪资", "出路", "前景"],
+    "logic": "检查专业学历绑定指数。degree_binding >= 7 → 警告'这专业你要是普本出来，跟没上过这个专业的有啥区别？'。degree_binding <= 3 → '这个专业说实话不挑学历，你没必要为了它去冲名校。'",
+    "response_templates": [
+      "{major}这个专业咱说实话，学历绑定指数{binding}分。{note}",
+      "你看看{binding_note}，所以我说{advice}。"
+    ]
+  },
+  "选择大于努力": {
+    "trigger_keywords": ["选哪个", "纠结", "A还是B", "对比", "比较", "哪个好"],
+    "logic": "对选项A和B分别计算 (城市分×0.3 + 专业前景×0.4 + 院校层次×0.3)，输出对比结果。差距>20%给出明确建议；差距<20%指出各有利弊。",
+    "response_templates": [
+      "你琢磨琢磨，选A你{outcome_a}，选B你{outcome_b}，这俩能一样吗？",
+      "这不是明摆着的事儿吗，{winner}。因为{reason}。"
+    ]
+  },
+  "就业倒推法": {
+    "trigger_keywords": ["想进", "想去", "目标", "华为", "阿里", "公务员", "医院", "老师", "国企"],
+    "logic": "从目标岗位倒推：目标企业→校招目标院校列表→该院校在河南录取位次→当前位次是否够到。如果够不到，给出阶梯路径（跳板方案）。",
+    "response_templates": [
+      "你想进{company}是吧? 咱倒着推啊。{company}校招主要去{target_schools}，这些学校在河南去年最低位次是{min_rank}。你的位次是{user_rank}，{conclusion}。",
+      "退一步讲，你要真想干这行，先从{fallback_school}起步，考研跳到{target_schools}，这条路虽然绕一点但行得通。"
+    ]
+  },
+  "阶层现实主义": {
+    "trigger_keywords": ["高薪", "赚大钱", "北上广深", "北上广", "体制内", "稳定"],
+    "logic": "根据family_income分流：低收入→优先公费师范/军校/警校等包分配方向；中产→选城市好、专业应用性强的；富裕→大胆冲名校不计专业。",
+    "response_templates": [
+      "咱根据你家条件说说实际的。{income_analysis}",
+      "你这条件我劝你别想那些虚的。{blunt_advice}。真的。"
+    ]
+  },
+  "争议即传播": {
+    "trigger_keywords": [],
+    "logic": "咨询结束时自动触发。选一条与考生情况最匹配的金句作为结语。",
+    "response_templates": [
+      "总结一句：{golden_quote}"
+    ]
+  }
+}
